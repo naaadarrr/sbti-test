@@ -19,6 +19,38 @@ View your app in AI Studio: https://ai.studio/apps/97ae102a-965c-4873-9341-54544
 3. Run the app:
    `npm run dev`
 
+## 推送到 GitHub
+
+本仓库已 `git init` 并完成首次提交（分支 `main`）。远程需你在 GitHub 上创建并推送：
+
+**方式 A — GitHub CLI（已在本机安装 `gh`）**
+
+```bash
+# 在仓库根目录执行
+gh auth login          # 浏览器或 token 登录，一次性
+gh repo create sbti-人格测试 --public --source=. --remote=origin --push
+```
+
+仓库名可改成你喜欢的英文名（如 `sbti-test`）。若远程已存在空仓库：
+
+```bash
+gh auth login
+git remote add origin https://github.com/<你的用户名>/<仓库名>.git
+git push -u origin main
+```
+
+**方式 B — 网页创建**
+
+1. 打开 [github.com/new](https://github.com/new)，新建空仓库（不要勾选添加 README）。
+2. 在项目目录执行：
+
+```bash
+git remote add origin https://github.com/<你的用户名>/<仓库名>.git
+git push -u origin main
+```
+
+`.env.local` 已在 `.gitignore` 中，不会被推送。
+
 ## 部署（与 sbti.unun.dev 同类：Cloudflare Pages 静态站）
 
 构建产物为纯静态文件（`dist/`），适合 **Cloudflare Pages**（免费）+ 任意注册商域名（如 Spaceship）解析到 Cloudflare。
