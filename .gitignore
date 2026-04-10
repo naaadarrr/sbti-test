@@ -1,0 +1,17 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Local AI harness skills (Impeccable 等)，与线上构建无关
+.agents/
+.claude/
+.codebuddy/
+.kiro/
+.trae/
+.windsurf/
+skills-lock.json
